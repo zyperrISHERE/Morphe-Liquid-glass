@@ -18,6 +18,7 @@ val glassExtensionPatch = patch(
     description = "Adds the SouthStar21 Instagram Liquid Glass extension (LiquidGlassLens, TouchRouter, shaders).",
     default = false
 ) {
+    dependsOn(glassExtensionPatch)
     compatibleWith(COMPATIBILITY_YOUTUBE)
     extendWith("extensions/glass.mpe")
     execute {
