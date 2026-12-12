@@ -10,7 +10,7 @@ Source: `app/morphe/patches/youtube/shared/Constants.kt` in `MorpheApp/morphe-pa
 commit `c564212`
 ([link](https://github.com/MorpheApp/morphe-patches/blob/c564212082802fad67b60608d4615fbc3beea083/patches/src/main/kotlin/app/morphe/patches/youtube/shared/Constants.kt)).
 
-| YouTube version | Device minSdk | Upstream status | Proposed project status |
+| YouTube version | APK minSdk | Upstream status | Proposed project status |
 |---|---:|---|---|
 | 21.47.483 | 29 | experimental | compile-only, unverified |
 | 21.46.524 | 29 | experimental | compile-only, unverified |
@@ -26,8 +26,10 @@ Notes:
 - The upstream app entry is `com.google.android.youtube`, file type `APK_REQUIRED`, with two
   accepted APK signatures (Android 13+ and Android 7+). Users must patch the matching original
   APK; a split/APKM bundle is not accepted by this compatibility declaration.
-- `minSdk` in the upstream table is the minimum **device** SDK for that app target, not the
-  app's own `minSdk`.
+- `minSdk` in the upstream table is the minimum Android API level the **APK build itself** declares
+  (`minSdkVersion`), not the device's current Android version. The patcher logs a warning when a
+  target's `minSdk` does not match the APK being patched.
+  ([Patcher.kt](https://github.com/MorpheApp/morphe-patcher/blob/d5edee55b45cc041eaaef686b82e2d5d502fa6cc/src/main/kotlin/app/morphe/patcher/Patcher.kt))
 - Version names alone are not enough for some releases: if multiple architectures share a
   version name with different version codes, a patch must declare `versionCodes`. No such
   restriction has been verified for the targets above.
