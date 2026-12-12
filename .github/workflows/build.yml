@@ -25,3 +25,5 @@ jobs:
       # The Android app is never built here. Only the patch bundle is compiled.
       - name: Build
         run: ./gradlew :patches:buildAndroid --no-daemon --stacktrace
+      - name: Generate patch list
+        run: ./gradlew :patches:generatePatchesList --no-daemon
