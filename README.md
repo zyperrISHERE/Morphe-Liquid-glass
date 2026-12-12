@@ -111,7 +111,10 @@ The Gradle files are adapted from
 [MorpheApp/morphe-patches-template](https://github.com/MorpheApp/morphe-patches-template)
 (pinned in [docs/REFERENCES.md](docs/REFERENCES.md)). The build tooling copy
 (`patches/src/main/kotlin/util/PatchListGenerator.kt`) keeps its upstream copyright header.
-No upstream patch or extension runtime code has been copied.
+The SouthStar21 Instagram extension sources under `extensions/glass/src/main/java`
+are copied from southstar21 commit `b5de90d960cf7bad0ee802950fa60186eb003a7c`
+(GPLv3; copyright headers preserved, files marked as modified). See
+[NOTICE](NOTICE).
 
 ## Building
 

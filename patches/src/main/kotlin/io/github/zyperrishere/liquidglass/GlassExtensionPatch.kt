@@ -21,6 +21,7 @@ val glassExtensionPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
     extendWith("extensions/glass.mpe")
     execute {
-        
+        // Patch placeholder - instructions will be added when YouTube integration is implemented.
+        // The patch is currently structural; the extension is wired via extendWith().
     }
 }
