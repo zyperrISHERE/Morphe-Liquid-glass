@@ -251,8 +251,8 @@ What is **not** verified:
 | Verified integration points | This document, section 7; [ARCHITECTURE.md](ARCHITECTURE.md#44-patch-map) |
 | Unresolved questions | This document, section 8; [ARCHITECTURE.md](ARCHITECTURE.md#9-open-questions) |
 | Staged roadmap | [ROADMAP.md](ROADMAP.md) |
-| Documentation pushed | Blocked at the time of writing; see section 10 |
-| Final commit hash | Recorded after a verified push |
+| Documentation pushed | Yes; see section 10 |
+| Final commit hash | `740fd01` for the main documentation and scaffold; status updates follow as doc-only commits |
 | Passed / untested checks | This document, section 10 |
 
 ## 10. Status and checks
@@ -264,21 +264,26 @@ Passed:
 - Upstream YouTube target versions confirmed from source.
 - Settings keys, feature flags, fingerprints, and add-on contracts confirmed from source.
 - This documentation set written and internally cross-checked.
+- Pushed to `origin/main`: `2b27020..740fd01`; the remote ref was read back and matches the
+  local HEAD.
+- CI workflow executed: [run 48970026887](https://github.com/zyperrISHERE/Morphe-Liquid-glass/actions/runs/48970026887)
+  (`Build`, commit `740fd01`) finished successfully in 59 s. This covers
+  `./gradlew :patches:buildAndroid` and the desugared Android-API signature check.
+
+Note: the first push attempts failed with HTTP 403 because the supplied classic tokens had no
+OAuth scopes (`X-OAuth-Scopes` empty; a write API call returned 404). A token with `repo` and
+`workflow` scopes was required. A throwaway probe branch was created and deleted through the
+API to confirm write access; no probe branch remains.
 
 Not run:
 
-- Gradle build (no JDK in the environment).
-- Patch application to a YouTube APK.
-- Android app launch, playback, UI, or performance test.
-- CI workflow.
-- Push to GitHub: the provided token is read-only for this repository. A `git push` to a test
-  branch returned HTTP 403. The token reports no OAuth scopes; a fine-grained/classic token
-  with **Contents: write** (and **Workflow** permission if workflow files are pushed) is
-  required.
+- Patch application to a YouTube APK (the bundle is empty).
+- Android app launch, playback, UI, accessibility, or performance test.
+- Compatibility validation of any declared YouTube target.
+- Local Gradle build in this environment (no JDK).
 
 Consequences:
 
-- No commit hash can be reported as pushed until credentials are fixed.
-- The build scaffold and workflow are committed locally but unverified.
+- The CI build proves the scaffold compiles; it does not prove any visual or functional result.
 - No performance or compatibility claim in these documents is a test result; they are design
   decisions based on source evidence.

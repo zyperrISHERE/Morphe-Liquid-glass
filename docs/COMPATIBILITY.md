@@ -134,7 +134,8 @@ Performance:
 
 ## Known limitations (current)
 
-- No build has been run; no compatibility declaration has been validated.
+- The bundle scaffold builds in CI (run `48970026887`), but no patch has been applied to a
+  YouTube APK, so no compatibility declaration has been validated.
 - The exact top-bar and player-control view hierarchies are not verified.
 - The add-on preference merge has not been exercised by this project.
 - The target device's Android version and OEM blur behavior are not verified.

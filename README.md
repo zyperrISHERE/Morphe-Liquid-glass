@@ -112,9 +112,11 @@ Requirements: JDK 21, Android SDK not required for the patch bundle itself.
 
 The bundle is written to `patches/build/libs/patches-*.mpp`.
 
-**Not yet validated:** this environment has no JDK, so the scaffold and the GitHub Actions
-workflow have not been executed. The first real build will be the CI run after a writable
-repository token is available. Do not treat the scaffold as a working release.
+The bundle build is verified in CI: [run 48970026887](https://github.com/zyperrISHERE/Morphe-Liquid-glass/actions/runs/48970026887)
+built commit `740fd01` successfully on 2026-12-12, including the Android-API signature check.
+That run produced an **empty** bundle: it proves the scaffold compiles, not that any patch
+applies to YouTube. Local builds are not possible in the research environment (no JDK); CI is
+the validation path.
 
 ## Documentation
 

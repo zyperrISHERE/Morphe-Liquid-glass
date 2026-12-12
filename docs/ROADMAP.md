@@ -3,8 +3,8 @@
 Milestones are gated by evidence and tests, not dates. A phase is complete only when its
 **exit criteria** are met and the results are recorded in this repository.
 
-Status at the time of writing: **Phase 0 complete; Phase 1 scaffolded but not built or
-pushed.**
+Status at the time of writing: **Phase 0 complete; Phase 1 scaffolded, pushed, and building in
+CI.** No patch has been applied to a YouTube APK yet, and the bundle is still empty.
 
 ## Phase 0 — Research and evidence
 

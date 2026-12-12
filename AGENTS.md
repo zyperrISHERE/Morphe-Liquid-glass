@@ -141,9 +141,12 @@ If a check was not run, say **not run** and why. Never describe an untested buil
 
 ## Current known constraints
 
-- The repository had no writable credentials at the time of Phase 1. Pushing requires a token
-  with `contents: write`; adding or updating workflow files also requires `workflow` scope.
-- No JDK/Android SDK is available in the research environment, so no build has been executed
-  locally.
+- Pushing requires a token with `contents: write`; pushing workflow files additionally requires
+  the `workflow` scope. The credentials used for Phase 1 have both.
+- CI (`.github/workflows/build.yml`) runs `:patches:buildAndroid` on every push. The scaffold
+  build is green as of run `48970026887`. No JDK or Android SDK is available in the research
+  environment, so local builds are not used.
+- The bundle is empty: no patch has been applied to a YouTube APK, so nothing has been
+  validated on a device.
 - The exact YouTube top-bar and player-control view hierarchies are not yet verified. Do not
   invent hooks for them.
