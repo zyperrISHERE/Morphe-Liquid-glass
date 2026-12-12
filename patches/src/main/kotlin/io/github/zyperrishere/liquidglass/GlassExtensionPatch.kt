@@ -20,4 +20,7 @@ val glassExtensionPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_YOUTUBE)
     extendWith("extensions/glass.mpe")
+    execute {
+        
+    }
 }
