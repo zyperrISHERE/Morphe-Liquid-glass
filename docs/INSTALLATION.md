@@ -39,7 +39,7 @@ the research environment (no JDK).
 
 ## Install with Morphe Desktop
 
-```bash
+```sh
 cd morphe-desktop
 ./gradlew build
 cd ..
