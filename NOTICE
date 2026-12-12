@@ -61,12 +61,14 @@ service marks, or logos.
 Reference projects
 ------------------
 
-The following projects were inspected for research only. Their code is not part of this
-repository.
-
-- southstar21dev/southstar21-patches — GPLv3; portions adapted from Kyant0/AndroidLiquidGlass
-  under Apache-2.0. See that repository's NOTICE and LICENSES directory if any code is ported.
+- southstar21dev/southstar21-patches — GPLv3. The Instagram extension sources under
+  `extensions/glass/src/main/java/app/southstar21/extension/instagram/` are copied from
+  commit `b5de90d960cf7bad0ee802950fa60186eb003a7c`, with their copyright headers
+  preserved and the files marked as modified. Portions adapted from
+  Kyant0/AndroidLiquidGlass are Apache-2.0; the license text is in
+  `LICENSES/AndroidLiquidGlass-Apache-2.0.txt`.
 - Kyant0/AndroidLiquidGlass — Apache-2.0. Attribution is required for any reuse.
+  License text: `LICENSES/AndroidLiquidGlass-Apache-2.0.txt`.
 - yesnt10/NuvioMobile-Enhanced — GPLv3. Used as a visual reference; Compose code is not
   directly reusable in a bytecode patch.
 - kushagrasinghx/BitChord — GPLv3. Used as a visual/architectural reference; includes a
