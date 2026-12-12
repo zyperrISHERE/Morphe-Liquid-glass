@@ -98,6 +98,7 @@ glass versions are reused. See
 │   ├── ARCHITECTURE.md       # how the patch system will be built
 │   ├── COMPATIBILITY.md      # app, Android, and device matrix
 │   ├── INSTALLATION.md        # build and install with Morphe tools
+│   ├── PLAN-SOUTHSTAR21-NAV.md # SouthStar21-style nav implementation plan
 │   ├── REFERENCES.md         # pinned sources and licenses
 │   ├── RESEARCH.md           # findings, evidence, open questions
 │   └── ROADMAP.md            # staged plan with exit criteria
@@ -131,6 +132,7 @@ the validation path.
 ## Documentation
 
 - [Research findings](docs/RESEARCH.md) — what was inspected, what is verified, what is not.
+- [Implementation plan: SouthStar21-style Liquid Glass navigation](docs/PLAN-SOUTHSTAR21-NAV.md) — reuse analysis and integration plan.
 - [Architecture](docs/ARCHITECTURE.md) — proposed runtime, patch map, performance and safety rules.
 - [Roadmap](docs/ROADMAP.md) — phases, deliverables, exit criteria.
 - [Compatibility](docs/COMPATIBILITY.md) — YouTube versions, Android API levels, device matrix.
