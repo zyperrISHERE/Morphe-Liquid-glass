@@ -12,10 +12,10 @@ commit `c564212`
 
 | YouTube version | APK minSdk | Upstream status | Proposed project status |
 |---|---:|---|---|
-| 21.47.483 | 29 | experimental | compile-only, unverified |
-| 21.46.524 | 29 | experimental | compile-only, unverified |
-| 21.45.90 | 29 | experimental | compile-only, unverified |
-| **21.35.448** | 29 | stable | **primary development target** |
+| 21.47.483 | 29 | experimental | primary development target (adopted deliberately; upstream declaration verified only) |
+| 21.46.524 | 29 | experimental | not claimed (unverified) |
+| 21.45.90 | 29 | experimental | not claimed (unverified) |
+| 21.35.448 | 29 | stable | not claimed (not independently verified) |
 | 21.30.216 | 29 | stable | supported after verification |
 | 21.28.208 | 29 | stable | supported after verification; last version with different miniplayers |
 | 21.23.492 | 28 | stable | not planned for v1 |
@@ -36,9 +36,10 @@ Notes:
 - Experimental targets can change fingerprints without notice. Do not advertise them as
   supported before running the full test checklist.
 
-**Decision:** target **21.35.448** first. Add 21.30.216 and 21.28.208 only after the header and
-player hooks are proven on 21.35.448. Do not chase the experimental 21.45+ line during initial
-development.
+**Decision:** target **21.47.483** first (adopted deliberately by the project owner; it is
+upstream experimental). 21.35.448 is kept as a possible secondary target only if it is
+independently verified, which has not happened. Do not advertise the other experimental targets
+as supported before the full test checklist runs on them.
 
 ## Android API levels
 

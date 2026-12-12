@@ -55,7 +55,8 @@ Deliverables:
 
 Exit criteria:
 
-- CI builds the `.mpp` and the patch applies to YouTube 21.35.448.
+- CI builds the `.mpp` and the patch applies to YouTube 21.47.483 (the adopted primary
+  target).
 - The patched app launches and plays a video with no new crash, log error, or measurable
   startup regression.
 - The settings page shows the new preferences and they persist.

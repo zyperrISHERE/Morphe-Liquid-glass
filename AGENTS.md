@@ -53,8 +53,8 @@ Never promote a lower-priority claim to "verified" without a test or a primary s
 ## Target and performance budget
 
 Primary device: **Samsung Galaxy A07 4G**, Helio G99, 4 GB RAM, 720×1600, assumed Android 15.
-Primary app target: **YouTube 21.35.448** unless a newer stable target is deliberately adopted
-and documented.
+Primary app target: **YouTube 21.47.483** (upstream experimental target; adopted deliberately
+and documented). 21.35.448 remains unverified and is not claimed as supported.
 
 Budget (design targets, not measurements yet):
 

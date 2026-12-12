@@ -53,6 +53,9 @@ Evidence paths (pinned):
 - `extensions/youtube/src/main/java/app/morphe/extension/youtube/patches/YouTubeGlassNavigationBar.java`
 - `extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/ui/glass/GlassCapsuleDrawable.java`
 - `extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/ui/glass/GlassBackdrop.java`
+- `patches/src/main/kotlin/app/morphe/patches/youtube/layout/buttons/navigation/Fingerprints.kt`
+- `patches/src/main/kotlin/app/morphe/patches/youtube/misc/navigation/Fingerprints.kt`
+- `patches/src/main/kotlin/app/morphe/patches/youtube/layout/buttons/navigation/NavigationBarPatch.kt` (settings keys)
 - `extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/patches/glassmenus/GlassMenusPatch.java`
 - `extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/patches/glassmenus/AppBackdropDrawable.java`
 - `extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/patches/glassmenus/BlurRegion.java`
@@ -135,6 +138,24 @@ patch keeps that responsibility.
 
 **Implication:** the add-on model is the lowest-risk path for settings and player hooks. It
 still needs a real end-to-end test.
+
+### 3.6 Verified navigation anchors
+
+Evidence: upstream `patches/src/main/kotlin/app/morphe/patches/youtube/misc/navigation/Fingerprints.kt`
+and `patches/src/main/kotlin/app/morphe/patches/youtube/layout/buttons/navigation/Fingerprints.kt`.
+
+- Resource id `bottom_bar_container` in a method that calls `View.addOnLayoutChangeListener`
+  (`InitializeBottomBarContainerFingerprint`).
+- Resource id `pivot_bar` (from `NavigationBarPatch.java`, `PIVOT_BAR`).
+- `PivotBar.setSelected(int, boolean)` containing a `setSelected` call
+  (`PivotBarButtonsViewSetSelectedFingerprint`).
+- `PivotBar.dispatchTouchEvent(MotionEvent)` (`PivotBarDispatchTouchEventFingerprint`).
+
+These anchors exist in upstream source. No runtime hook uses them yet: the bytecode injection
+technique (where and how to insert the hook calls) cannot be verified without the target APK,
+and the project rule requires evidence before any integration point is implemented. The
+proposed runtime hook design (hook the bottom bar container, the tab selection, and touches
+without adding methods to app classes) is documented as a proposal only, not as implemented.
 
 ## 4. Nuvio Enhanced findings
 
@@ -229,7 +250,8 @@ What is **not** verified:
 
 ## 8. Unresolved questions
 
-1. Exact view hierarchy of the YouTube 21.35.448 top app bar and player controls.
+1. Exact view hierarchy of the YouTube 21.47.483 (the adopted primary target) top app bar and
+   player controls.
 2. Safe seekbar rendering approach that preserves geometry and touch.
 3. Real cross-bundle application order and same-method injection behavior.
 4. End-to-end add-on settings merge behavior.
@@ -237,7 +259,8 @@ What is **not** verified:
 6. Target device Android version and One UI blur restrictions.
 7. Whether a runtime class check for upstream glass is reliable after R8/extension merging.
 8. Standalone vs add-on requirement for v1.
-9. Primary target after 21.35.448 (stay stable or adopt experimental 21.45+).
+9. Primary target: the adopted 21.47.483 (experimental) is primary; 21.35.448 remains unverified
+   and is not claimed.
 10. Whether any Surfaces can be sampled safely on Android 14+ without visual artifacts.
 
 ## 9. Deliverables map

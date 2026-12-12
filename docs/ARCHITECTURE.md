@@ -234,7 +234,7 @@ Only anchors marked **verified** may be used directly. Others are discovery task
 | Surface | Verified anchor | Proposed hook | Backdrop | Phase |
 |---|---|---|---|---|
 | Runtime init | YouTube Application init via `Application.onCreate` / `Application creation` strings; `YouTubeActivityOnCreateFingerprint` exists upstream | Inject `GlassRuntime.initialize(context)` into the application/activity init | none | 1 |
-| Bottom navigation | `PIVOT_BAR_CLASS = Lcom/google/android/libraries/youtube/rendering/ui/pivotbar/PivotBar;`; native blur flag `45630927L` | **Reuse upstream**; do not patch | native | 0 |
+| Bottom navigation | `PIVOT_BAR_CLASS = Lcom/google/android/libraries/youtube/rendering/ui/pivotbar/PivotBar;`; resource ids `bottom_bar_container` and `pivot_bar`; `PivotBar.setSelected(I, Z)`; `PivotBar.dispatchTouchEvent(MotionEvent)` | **Reuse upstream**; do not patch | native | 0 |
 | Menus, sheets, dialogs | Upstream `GlassMenusPatch` + `AppBackdropDrawable` | **Reuse upstream**; do not patch | activity window | 0 |
 | Miniplayer | Upstream `MINIPLAYER_GLASS`, `GlassCapsuleDrawable` | **Reuse upstream**; do not patch | app/native | 0 |
 | Top app bar | `ToolBarButtonFingerprint` (`menu_item_view`, `setShowAsAction`) and `ToolbarHookPatch` expose the toolbar `ImageView` and its parent | Walk ancestors at runtime to the bar container; attach a glass background. **Container class not verified.** | page content | 2 |
@@ -243,6 +243,8 @@ Only anchors marked **verified** may be used directly. Others are discovery task
 | Shorts bottom bar | `ShortsBottomBarContainerFingerprint` (`r_pfvc`, `bottom_bar_container`) | Add a glass background to the container; keep existing buttons | painted (video) | 4 |
 | Shorts action rail | No verified anchor in upstream | Discovery: decompile target APK, find rail container, add background | painted | 4 |
 | Add-on settings | `morphe_addon_prefs.xml` merged by upstream `SettingsPatch` | Declare plain preference XML at APK root; upstream merges it | none | 1 |
+
+Verified navigation anchors (upstream source, `patches/src/main/kotlin/app/morphe/patches/youtube/misc/navigation/Fingerprints.kt` and `.../youtube/layout/buttons/navigation/Fingerprints.kt`): the resource id `bottom_bar_container` in a method that calls `View.addOnLayoutChangeListener`, the resource id `pivot_bar`, `PivotBar.setSelected(int, boolean)` containing a `setSelected` call, and `PivotBar.dispatchTouchEvent(MotionEvent)`. These anchors were verified against upstream source; the runtime hook that would use them has not been written because the bytecode injection technique cannot be verified without the target APK.
 
 Important limits:
 
@@ -352,7 +354,8 @@ battery impact on the primary device before any performance claim is made.
 
 ## 9. Open questions
 
-1. What is the actual top app bar view hierarchy in YouTube 21.35.448, and which ancestor of
+1. What is the actual top app bar view hierarchy in YouTube 21.47.483 (the adopted primary
+   target), and which ancestor of
    the toolbar `ImageView` is stable enough to style?
 2. Can the seekbar glass be drawn without changing thumb/track geometry or touch handling?
 3. Which player-control container is common to modern and legacy controls, and how does it
@@ -366,8 +369,8 @@ battery impact on the primary device before any performance claim is made.
 8. Should v1 require the official bundle, or ship a standalone settings screen as well?
 9. Is a runtime `Class.forName` check for upstream glass classes reliable across R8 and
    extension merging?
-10. Which YouTube target should be primary after 21.35.448: stay on stable or adopt the
-    21.45–21.47 experimental line?
+10. Which YouTube target should be primary: the adopted 21.47.483 (experimental), or a
+    stable target after 21.35.448 is verified?
 
 These are tracked in [RESEARCH.md](RESEARCH.md) and [ROADMAP.md](ROADMAP.md).
 

@@ -27,6 +27,14 @@ What is missing is the rest of the app: the top app bar, fullscreen player contr
 seekbar, Shorts chrome, and a shared design/performance contract that keeps all glass surfaces
 consistent on a low-end phone. That is the scope of this project.
 
+The bottom navigation bar is already covered: the official **Navigation bar** patch (option
+`morphe_navigation_bar_glass`, default off) sets YouTube's own translucent/blurred navigation
+background and wraps the bar in a floating capsule with tint, rim, shadow and a moving
+selection indicator, and reuses the native blur instead of adding a second layer. Enabling
+that official option is the supported way to get the target look; this project does not add a
+second nav glass layer. The verified nav anchor fingerprints are recorded in
+[docs/RESEARCH.md](docs/RESEARCH.md) (section 3.6).
+
 A second goal is to establish the engineering rules *before* code: evidence-backed integration
 points, a frame and memory budget, explicit API-level fallbacks, and a staged rollout.
 
@@ -53,8 +61,8 @@ points, a frame and memory budget, explicit API-level fallbacks, and a staged ro
 | Item | Value | Status |
 |---|---|---|
 | App | YouTube for Android (`com.google.android.youtube`) | verified upstream |
-| Primary development target | **21.35.448** (latest non-experimental target in upstream at research time) | verified upstream |
-| Secondary targets | 21.30.216, 21.28.208 (different miniplayer) | verified upstream |
+| Primary development target | **21.47.483** (upstream experimental target; adopted deliberately) | verified upstream declaration only |
+| Other upstream targets | 21.46.524, 21.45.90 (experimental), 21.35.448 (stable, not independently verified) | verified upstream declaration only |
 | Blur | Android 12+ (`RenderEffect` / `RenderNode`) | verified Android API |
 | Refraction | Android 13+ (AGSL `RuntimeShader`) | verified Android API |
 | Painted-glass fallback | Android 10+ for the primary target (API 29); API 26+ only if older targets are added | derived from upstream targets |
@@ -74,7 +82,8 @@ The device is assumed to run Android 15 or newer, but that has **not** been veri
   menus, and miniplayer; merge settings through its documented add-on contract.
 - **Performance profiles** and automatic fallbacks for low-end devices.
 
-Navigation bar, menus, and miniplayer replacement are deliberately *not* in v1. See
+Navigation bar, menus, and miniplayer replacement are deliberately *not* in v1; the official
+glass versions are reused. See
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the reasoning and the future path.
 
 ## Repository layout
@@ -88,6 +97,7 @@ Navigation bar, menus, and miniplayer replacement are deliberately *not* in v1. 
 ├── docs/
 │   ├── ARCHITECTURE.md       # how the patch system will be built
 │   ├── COMPATIBILITY.md      # app, Android, and device matrix
+│   ├── INSTALLATION.md        # build and install with Morphe tools
 │   ├── REFERENCES.md         # pinned sources and licenses
 │   ├── RESEARCH.md           # findings, evidence, open questions
 │   └── ROADMAP.md            # staged plan with exit criteria
@@ -124,6 +134,7 @@ the validation path.
 - [Architecture](docs/ARCHITECTURE.md) — proposed runtime, patch map, performance and safety rules.
 - [Roadmap](docs/ROADMAP.md) — phases, deliverables, exit criteria.
 - [Compatibility](docs/COMPATIBILITY.md) — YouTube versions, Android API levels, device matrix.
+- [Installation](docs/INSTALLATION.md) — build and install with Morphe tools.
 - [References](docs/REFERENCES.md) — pinned commits, licenses, primary sources.
 - [AGENTS.md](AGENTS.md) — contribution and research rules.
 
