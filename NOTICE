@@ -1,0 +1,75 @@
+Liquid Glass Patches — NOTICE
+=============================
+
+This is an independent, unofficial project. It is not affiliated with, endorsed by, or
+sponsored by Google LLC or the Morphe project. "Morphe" is referenced only to describe
+compatibility.
+
+The product name of this project is "Liquid Glass Patches". It is not "Morphe" and must not be
+presented as an official Morphe project.
+
+
+Upstream scaffold
+-----------------
+
+The Gradle build scaffold, wrapper, and repository conventions are adapted from
+MorpheApp/morphe-patches-template (GPLv3), and the build behavior is provided by
+MorpheApp/morphe-patches-gradle-plugin (GPLv3 with section 7 terms).
+
+The Morphe NOTICE is preserved below as required for derivative works. No upstream patch or
+extension runtime code has been copied into this repository yet. The patch-list generator at
+`patches/src/main/kotlin/util/PatchListGenerator.kt` is copied from the template as build
+tooling; its copyright header is preserved. If Morphe patch or extension code is copied or
+adapted later, the file must retain its copyright header, be marked as modified, and keep its
+source URL and commit.
+
+
+Morphe NOTICE (preserved)
+=========================
+
+Morphe NOTICE
+
+https://github.com/MorpheApp/morphe-patches
+
+=============
+
+GPLv3 Section 7b: Preservation of User Notices
+
+All derivative works (source code and binaries) must include this
+NOTICE text and provide it to the software user.
+
+Portions of this software are provided "AS IS" by the Morphe software project.
+Any express or implied warranties, including the implied warranties of
+merchantability and fitness for a particular purpose, are disclaimed.
+
+
+GPLv3 Section 7c: Prohibiting Misrepresentation of Origin
+
+You are prohibited from misrepresenting the origin of the Program,
+and modified versions of the Program must be identified and marked in
+reasonable ways as different from the original version so as not to cause
+confusion regarding their origin.
+
+
+GPLv3 Section 7e: Declining Grant of Trademark Rights
+
+This License does not grant any rights or permission under trademark law
+to use the name "Morphe" or any of the Program's trade names, trademarks,
+service marks, or logos.
+
+
+Reference projects
+------------------
+
+The following projects were inspected for research only. Their code is not part of this
+repository.
+
+- southstar21dev/southstar21-patches — GPLv3; portions adapted from Kyant0/AndroidLiquidGlass
+  under Apache-2.0. See that repository's NOTICE and LICENSES directory if any code is ported.
+- Kyant0/AndroidLiquidGlass — Apache-2.0. Attribution is required for any reuse.
+- yesnt10/NuvioMobile-Enhanced — GPLv3. Used as a visual reference; Compose code is not
+  directly reusable in a bytecode patch.
+- kushagrasinghx/BitChord — GPLv3. Used as a visual/architectural reference; includes a
+  vendored Apache-2.0 backdrop renderer. Not copied.
+
+Full pinned references and licenses: docs/REFERENCES.md.
