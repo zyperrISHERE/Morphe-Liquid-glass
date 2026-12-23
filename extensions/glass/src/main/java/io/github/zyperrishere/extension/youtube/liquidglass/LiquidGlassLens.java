@@ -683,7 +683,7 @@ final class LiquidGlassLens extends View {
      */
     void sync(boolean live) {
         updateTilt();
-        applyStyle(style().southstar21);
+        applyStyle(style().thickGlass);
         if (getVisibility() != bar.getVisibility()) setVisibility(bar.getVisibility());
         // Centered on the bar, however the parent lays the taller view out.
         float ty = bar.getTranslationY() + bar.getTop() - extraTop / 2f - getTop();

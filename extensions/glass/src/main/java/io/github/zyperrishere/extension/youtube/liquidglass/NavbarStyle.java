@@ -21,8 +21,8 @@ final class NavbarStyle {
     static final IntSetting EDGE_COLORS = new IntSetting("liquid_glass_edge_colors",
             "Edge colors", "Rainbow fringing at the edge of the selection drop, like real glass.", false,
             0, 100, "%", () -> 50);
-    static final BooleanSetting SOUTHSTAR21_STYLE = new BooleanSetting("liquid_glass_southstar21_style",
-            "southstar21 style", "Thicker glass that bends what's behind it towards the edges.", false, false);
+    static final BooleanSetting THICK_GLASS_STYLE = new BooleanSetting("liquid_glass_thick_glass_style",
+            "Thick glass style", "Thicker glass that bends what's behind it towards the edges.", false, false);
     static final BooleanSetting GLASS_WHILE_DRAGGING = new BooleanSetting("liquid_glass_glass_while_dragging",
             "Glass while dragging", "The selection turns into clear glass while you press or drag it.", false,
             false);
@@ -114,7 +114,7 @@ final class NavbarStyle {
     static final IntSetting DROP_SIZE = new IntSetting("liquid_glass_drop_size",
             "Drop size", "How much the selection swells while pressed.", false,
             100, 170, "%", () -> 130)
-            .help("With the southstar21 style, pressing a tab swells the selection into a drop of glass. This sets how big the drop gets; past about 120% it pokes out of the bar.");
+            .help("With the thick glass style, pressing a tab swells the selection into a drop of glass. This sets how big the drop gets; past about 120% it pokes out of the bar.");
 
     static final IntSetting SHRUNK_SIZE = new IntSetting("liquid_glass_shrunk_size",
             "Shrunk size", "The bar's size while shrunk by scrolling.", false,
@@ -152,9 +152,9 @@ final class NavbarStyle {
     final int selectionInsetDp;
     final float dropScale;
     final float shrunkScale;
-    final boolean southstar21;
+    final boolean thickGlass;
     final boolean glassyPill;
-    /** iOS style: the capsule turns into clear glass while pressed (off: stays grey, like iOS). */
+    /** Clear glass style: the capsule turns into clear glass while pressed (off: stays grey). */
     final boolean glassWhileDragging;
     /** 0..1, 0.5 by default. */
     final float edgeColors;
@@ -219,7 +219,7 @@ final class NavbarStyle {
         shrunkScale = i(SHRUNK_SIZE) / 100f;
         solid = b(SOLID);
         // The solid bar has none of the glass: its selection is the plain capsule.
-        southstar21 = !solid && b(SOUTHSTAR21_STYLE);
+        thickGlass = !solid && b(THICK_GLASS_STYLE);
         glassyPill = !solid && b(GLASSY_PILL);
         glassWhileDragging = !solid && b(GLASS_WHILE_DRAGGING);
         edgeColors = i(EDGE_COLORS) / 100f;
@@ -286,7 +286,7 @@ final class NavbarStyle {
                 "liquid_glass_shadow", 10, "liquid_glass_selection_shade", 60, "liquid_glass_glare", 0));
         PRESETS.put("Neon", preset(
                 "liquid_glass_tint", 2, "liquid_glass_vibrancy", 180, "liquid_glass_rim", 180,
-                "liquid_glass_opacity", 75, "liquid_glass_refraction", 90, "liquid_glass_southstar21_style", 1));
+                "liquid_glass_opacity", 75, "liquid_glass_refraction", 90, "liquid_glass_thick_glass_style", 1));
     }
 
     private static java.util.Map<String, Integer> preset(Object... keysAndValues) {
@@ -356,7 +356,7 @@ final class NavbarStyle {
                 OPACITY, VIBRANCY, EDGE_CLARITY, RIM, GLARE, SHADOW, TINT,
                 HEIGHT, SIDE_MARGIN, BOTTOM_GAP, ROUNDNESS, TAB_INSET,
                 SELECTION_SHADE, SELECTION_WIDTH, SELECTION_INSET,
-                BLUR_RADIUS, REFRACTION, EDGE_COLORS, SOUTHSTAR21_STYLE,
+                BLUR_RADIUS, REFRACTION, EDGE_COLORS, THICK_GLASS_STYLE,
                 GLASSY_PILL, GLASS_WHILE_DRAGGING, TILT_LIGHT, DROP_SIZE, SHRUNK_SIZE));
     }
 

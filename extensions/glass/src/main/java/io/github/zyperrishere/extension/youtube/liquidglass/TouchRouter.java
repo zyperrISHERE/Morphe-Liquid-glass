@@ -60,6 +60,23 @@ final class TouchRouter implements InvocationHandler {
                 new TouchRouter(original, lens)));
     }
 
+    /**
+     * Restores the original {@link Window.Callback}. No-op if the callback is not
+     * a {@link TouchRouter} proxy.
+     */
+    static void uninstall(Window window) {
+        Window.Callback callback = window.getCallback();
+        if (callback instanceof TouchRouter) {
+            TouchRouter router = (TouchRouter) callback;
+            Window.Callback original = router.window;
+            if (original != null) {
+                window.setCallback(original);
+            }
+        } else if (Proxy.isProxyClass(callback.getClass())) {
+            // Proxy but not TouchRouter (another system may have replaced it) — leave alone.
+        }
+    }
+
     @Override
     public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
         if ("dispatchTouchEvent".equals(method.getName()) && args != null && args.length == 1) {

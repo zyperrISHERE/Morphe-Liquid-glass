@@ -1,7 +1,7 @@
 package io.github.zyperrishere.extension.youtube.liquidglass;
 
 /**
- * A user-changeable value of a patch, shown in the southstar21 Patches menu and stored in
+ * A user-changeable value of a patch, shown in the Liquid Glass Patches menu and stored in
  * the app's preferences.
  */
 public abstract class Setting {

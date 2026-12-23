@@ -45,6 +45,10 @@ import java.util.WeakHashMap;
  *
  * <p>The navigation bar's layout, touch targets, and children are never changed. Only its
  * background drawable is wrapped, and it is restored when the bar is detached.
+ *
+ * <p>Superseded by {@link YouTubeNavBarGlassController} which adds live settings, the
+ * selection lens, and refraction support. This class remains as a safe fallback for
+ * API levels where RenderEffect is unavailable.
  */
 public final class YouTubeGlassApplier {
 

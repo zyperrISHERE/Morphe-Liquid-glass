@@ -161,8 +161,7 @@ If a check was not run, say **not run** and why. Never describe an untested buil
   `:patches:generatePatchesList` in one invocation, verifies the bundle, uploads the artifact,
   and for pushes/dispatches on `main` publishes a prerelease tagged
   `experimental-<run_number>`.
-- The pinned toolchain targets Morphe patcher `2.9.2-dev.1` (latest experimental) with Morphe
-  Gradle plugin `2.3.1`.
+- The pinned toolchain targets Morphe patcher `2.9.1` with Morphe Gradle plugin `2.3.1`.
 - The bundle currently contains the `YouTube Liquid Glass extension` and
   `Liquid Glass navigation bar` patches, but no patch has been applied to a YouTube APK on a
   device, so nothing is device-validated.

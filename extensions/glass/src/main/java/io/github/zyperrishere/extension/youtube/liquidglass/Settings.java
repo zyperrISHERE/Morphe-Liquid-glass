@@ -5,7 +5,7 @@ import android.content.SharedPreferences;
 
 /** Storage of the extension's settings. */
 public final class Settings {
-    private static final String PREFERENCES = "southstar21_patches";
+    private static final String PREFERENCES = "liquid_glass_prefs";
     private static SharedPreferences preferences;
     private static Context appContext;
 
