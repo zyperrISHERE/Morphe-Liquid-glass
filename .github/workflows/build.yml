@@ -36,16 +36,21 @@ jobs:
           --no-daemon --stacktrace
 
       - name: Verify bundle
+        id: verify
         shell: bash
         run: |
           set -euo pipefail
           test -f patches-list.json
-          mapfile -t bundles < <(find patches/build/libs -maxdepth 1 -type f -name '*.mpp' -print)
+          mapfile -t bundles < <(
+            find patches/build/libs -maxdepth 1 -type f -name '*.mpp' \
+              ! -name '*-sources.mpp' ! -name '*-javadoc.mpp' -print
+          )
           if [ "${#bundles[@]}" -ne 1 ]; then
             echo "Expected exactly one .mpp, found ${#bundles[@]}" >&2
             exit 1
           fi
           bundle="${bundles[0]}"
+          echo "bundle=$bundle" >> "$GITHUB_OUTPUT"
           unzip -t "$bundle" >/dev/null
           listing="$(unzip -l "$bundle")"
           grep -Fq 'META-INF/morphe/patch-classes' <<< "$listing"
@@ -64,7 +69,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          cp patches/build/libs/*.mpp dist/
+          cp "${{ steps.verify.outputs.bundle }}" dist/
           cp patches-list.json dist/
 
       - name: Upload bundle artifact
