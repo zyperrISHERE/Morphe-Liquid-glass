@@ -346,8 +346,8 @@ public final class YouTubeNavBarGlassController {
             this.paddingTop = paddingTop;
             this.paddingRight = paddingRight;
             this.paddingBottom = paddingBottom;
-            this.preDrawListener = v -> {
-                if (v.getVisibility() == View.VISIBLE && v.isAttachedToWindow()) {
+            this.preDrawListener = () -> {
+                if (lens.getVisibility() == View.VISIBLE && lens.isAttachedToWindow()) {
                     lens.sync(false);
                 }
                 return true;

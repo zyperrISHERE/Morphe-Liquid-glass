@@ -66,14 +66,14 @@ final class TouchRouter implements InvocationHandler {
      */
     static void uninstall(Window window) {
         Window.Callback callback = window.getCallback();
-        if (callback instanceof TouchRouter) {
-            TouchRouter router = (TouchRouter) callback;
+        if (callback == null || !Proxy.isProxyClass(callback.getClass())) return;
+        java.lang.reflect.InvocationHandler handler = Proxy.getInvocationHandler(callback);
+        if (handler instanceof TouchRouter) {
+            TouchRouter router = (TouchRouter) handler;
             Window.Callback original = router.window;
             if (original != null) {
                 window.setCallback(original);
             }
-        } else if (Proxy.isProxyClass(callback.getClass())) {
-            // Proxy but not TouchRouter (another system may have replaced it) — leave alone.
         }
     }
 

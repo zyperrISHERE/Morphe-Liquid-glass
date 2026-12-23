@@ -69,8 +69,7 @@ val liquidGlassSettingsPatch = patch(
         // 2. Write the add-on preferences declaration. The official Morphe settings
         //    patch reads this file and merges our preference into its screens.
         //    Our single preference appears in the Morphe settings section.
-        resourceFile(ADD_ON_PREFS_FILE, copy = false).use { file ->
-            file.writeText(
+        resourceFile(ADD_ON_PREFS_FILE, copy = false).writeText(
                 """
                 <?xml version="1.0" encoding="utf-8"?>
                 <morphe-add-on-preferences>
@@ -88,7 +87,6 @@ val liquidGlassSettingsPatch = patch(
                 </morphe-add-on-preferences>
                 """.trimIndent()
             )
-        }
 
         // 3. Hook GoogleApiActivity.onCreate to intercept the intent and show our dialog.
         //    The official Morphe settings patch also modifies this method, so we use
