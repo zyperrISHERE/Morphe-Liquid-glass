@@ -248,6 +248,22 @@ What is **not** verified:
 - Whether `morphe_addon_prefs.xml` merges correctly when produced by a third-party bundle in a
   real session.
 
+### Implemented from upstream-source evidence (not device-verified)
+
+- `patches/src/main/kotlin/io/github/zyperrishere/liquidglass/LiquidGlassNavBarPatch.kt` copies the
+  upstream `InitializeBottomBarContainerFingerprint` (`bottom_bar_container` resource literal and
+  `View.addOnLayoutChangeListener` virtual call) and inserts, before that call, an `invoke-static`
+  to `YouTubeGlassApplier.applyToView(View)` with the `registerC` view register. The match is
+  optional (`matchOrNull()`).
+- `extensions/glass/.../YouTubeGlassApplier.java` resolves `pivot_bar` inside the matched container,
+  preserves the app background inside the capsule, and draws painted glass only. It does not
+  record or blur video or page content.
+- The patch bakes its opacity/tint options into the extension's `defaultOpacity()` and
+  `defaultTintColor()` methods. It restores the original background on detach and only rechecks on
+  attach/layout changes (no per-frame listener).
+- These files are based on the upstream source above and have not been compiled, applied to an APK,
+  or run on a device in this environment.
+
 ## 8. Unresolved questions
 
 1. Exact view hierarchy of the YouTube 21.47.483 (the adopted primary target) top app bar and
@@ -300,10 +316,12 @@ API to confirm write access; no probe branch remains.
 
 Not run:
 
-- Patch application to a YouTube APK (the bundle is empty).
+- Patch application to a YouTube APK (the navigation patch has not been applied to an APK).
 - Android app launch, playback, UI, accessibility, or performance test.
 - Compatibility validation of any declared YouTube target.
 - Local Gradle build in this environment (no JDK).
+- The YouTube bottom-navigation patch and glass applier added after the CI run above have not been
+  built or tested; see the implementation note in section 7.
 
 Consequences:
 

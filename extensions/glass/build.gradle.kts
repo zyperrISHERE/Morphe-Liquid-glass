@@ -3,7 +3,7 @@ extension {
 }
 
 android {
-    namespace = "app.southstar21.extension.instagram"
+        namespace = "io.github.zyperrishere.extension.youtube"
 
     buildFeatures {
         buildConfig = true

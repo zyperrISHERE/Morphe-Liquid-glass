@@ -56,6 +56,9 @@ Primary device: **Samsung Galaxy A07 4G**, Helio G99, 4 GB RAM, 720×1600, assum
 Primary app target: **YouTube 21.47.483** (upstream experimental target; adopted deliberately
 and documented). 21.35.448 remains unverified and is not claimed as supported.
 
+- Target package: `com.google.android.youtube`
+- Extension package: `io.github.zyperrishere.extension.youtube.liquidglass`
+
 Budget (design targets, not measurements yet):
 
 - ≤ 4 active glass surfaces at once.
@@ -78,6 +81,12 @@ Hard rules:
 - Respect `Settings.Global.ANIMATOR_DURATION_SCALE`; no perpetual animation.
 - Keep text/icon contrast and touch targets. Backgrounds are decorative and must not become
   focusable or intercept touches.
+- Keep all v1 glass changes scoped to named patch classes. Do not add unscoped hooks or
+  anonymous integrations.
+- Do not guess opcodes or bytecode details; only use verified bytecode/fingerprints and record
+  unverified surfaces in `docs/RESEARCH.md`.
+- Always include a safe fallback when `RenderEffect`/blur is unsupported on older APIs. The
+  fallback must degrade to a usable painted glass surface, never a broken or transparent one.
 
 ## Compatibility rules
 
@@ -129,7 +138,7 @@ Hard rules:
 
 Before opening a pull request or claiming a milestone:
 
-1. `./gradlew :patches:buildAndroid` passes.
+1. `./gradlew build` passes. This is the required build and verify command.
 2. The patch applies to the declared YouTube target(s) without fingerprints failing.
 3. The app launches, plays a video, scrolls a feed, opens Shorts, rotates, backgrounds, and
    returns without crash or visual corruption.
