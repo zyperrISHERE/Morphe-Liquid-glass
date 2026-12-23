@@ -1,9 +1,15 @@
-name: Build
+name: Build and release
 
 on:
   push:
+    branches:
+      - main
   pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -22,8 +28,96 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      # The Android app is never built here. Only the patch bundle is compiled.
-      - name: Build
-        run: ./gradlew :patches:buildAndroid --no-daemon --stacktrace
-      - name: Generate patch list
-        run: ./gradlew :patches:generatePatchesList --no-daemon
+      - name: Build bundle and patch list
+        env:
+          MORPHE_SIGNING_KEY: ${{ secrets.MORPHE_SIGNING_KEY }}
+        run: >-
+          ./gradlew :patches:buildAndroid :patches:generatePatchesList
+          --no-daemon --stacktrace
+
+      - name: Verify bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f patches-list.json
+          mapfile -t bundles < <(find patches/build/libs -maxdepth 1 -type f -name '*.mpp' -print)
+          if [ "${#bundles[@]}" -ne 1 ]; then
+            echo "Expected exactly one .mpp, found ${#bundles[@]}" >&2
+            exit 1
+          fi
+          bundle="${bundles[0]}"
+          unzip -t "$bundle" >/dev/null
+          listing="$(unzip -l "$bundle")"
+          grep -Fq 'META-INF/morphe/patch-classes' <<< "$listing"
+          grep -Eq 'classes[0-9]*\.dex' <<< "$listing"
+          grep -Fq 'extensions/glass.mpe' <<< "$listing"
+          expected_patcher="$(
+            sed -n 's/^morphe-patcher = "\([^"]*\)"/\1/p' gradle/libs.versions.toml
+          )"
+          manifest="$(unzip -p "$bundle" META-INF/MANIFEST.MF | tr -d '\r')"
+          grep -Fqx "Patcher-Version: $expected_patcher" <<< "$manifest"
+          jq -e '.patches | length >= 2' patches-list.json >/dev/null
+          echo "Verified $bundle (Morphe patcher $expected_patcher)"
+
+      - name: Stage bundle artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cp patches/build/libs/*.mpp dist/
+          cp patches-list.json dist/
+
+      - name: Upload bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphe-bundle
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    name: Publish experimental release
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: morphe-bundle
+          path: dist
+
+      - name: Sync generated patch list
+        id: sync
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp dist/patches-list.json patches-list.json
+          if ! git diff --quiet -- patches-list.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add patches-list.json
+            git commit -m "chore: refresh generated patch list [skip ci]"
+            git push origin HEAD:main
+          fi
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: experimental-${{ github.run_number }}
+          target_commitish: ${{ steps.sync.outputs.commit }}
+          name: Experimental build ${{ github.run_number }}
+          prerelease: true
+          make_latest: true
+          generate_release_notes: true
+          files: |
+            dist/*.mpp
+            dist/patches-list.json

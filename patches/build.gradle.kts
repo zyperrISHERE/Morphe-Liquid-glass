@@ -49,6 +49,7 @@ tasks {
         description = "Build patch with patch list"
 
         dependsOn(build)
+        mustRunAfter("buildAndroid")
 
         classpath = sourceSets["main"].runtimeClasspath + patchListGeneratorClasspath
         mainClass.set("util.PatchListGeneratorKt")
