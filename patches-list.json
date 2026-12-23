@@ -4,7 +4,7 @@
   "patches": [
     {
       "name": "Liquid Glass navigation bar",
-      "description": "Applies a painted Liquid Glass surface to YouTube's bottom navigation bar without changing its layout, touch targets, or children.",
+      "description": "Applies a Liquid Glass surface to YouTube's bottom navigation bar with live settings, selection lens, and optional blur/refraction. All visual parameters are controlled from the Liquid Glass settings dialog.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -79,30 +79,90 @@
           ]
         }
       ],
-      "options": [
+      "options": []
+    },
+    {
+      "name": "Liquid Glass settings",
+      "description": "Adds a Liquid Glass settings entry to the Morphe settings screen. Clicking it opens a live settings dialog for blur, opacity, corner radius, lens, specular border, tilt light, and theme mode.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
         {
-          "key": "glassOpacity",
-          "title": "Glass opacity",
-          "description": "Opacity of the painted glass background, from 20 to 100 percent. The minimum keeps the bar readable at all times.",
-          "required": false,
-          "type": "kotlin.Int",
-          "default": 86,
-          "values": null
-        },
-        {
-          "key": "glassTint",
-          "title": "Glass tint",
-          "description": "Optional #RRGGBB or #AARRGGBB tint mixed into the glass. Transparent (#00000000) means no tint.",
-          "required": false,
-          "type": "kotlin.String",
-          "default": "#00000000",
-          "values": null
+          "packageName": "com.google.android.youtube",
+          "name": "YouTube",
+          "description": null,
+          "apkFileType": "APK_REQUIRED",
+          "appIconColor": "#FF0033",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "21.47.483",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "21.46.524",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "21.45.90",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "21.35.448",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "21.30.216",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "21.28.208",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "21.23.492",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": "20.26.46",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
         }
-      ]
+      ],
+      "options": []
     },
     {
       "name": "YouTube Liquid Glass extension",
-      "description": "Adds the YouTube Liquid Glass extension (io.github.zyperrishere.extension.youtube.liquidglass: LiquidGlassLens, TouchRouter, shaders).",
+      "description": "Adds the YouTube Liquid Glass extension (io.github.zyperrishere.extension.youtube.liquidglass: LiquidGlassDrawable, LiquidGlassLens, TouchRouter, TiltLight, LiquidGlassSettings, YouTubeNavBarGlassController).",
       "default": false,
       "category": null,
       "compatiblePackages": [
